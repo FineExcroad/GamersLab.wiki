@@ -77,3 +77,64 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
 end
      
 ```
+
+### 6.仮装環境に実際にログインしてみよう！
+```python
+$vagrant up
+```
+途中こんな感じで出力されていると思う
+```python
+   test_centos7: /vagrant => /develop/centos7
+Failed to mount folders in Linux guest. This is usually because
+the "vboxsf" file system is not available. Please verify that
+the guest additions are properly installed in the guest and
+can work properly. The command attempted was:
+
+mount -t vboxsf -o uid=`id -u vagrant`,gid=`getent group vagrant | cut -d: -f3` vagrant /vagrant
+mount -t vboxsf -o uid=`id -u vagrant`,gid=`id -g vagrant` vagrant /vagrant
+
+The error output from the last command was:
+
+/sbin/mount.vboxsf: mounting failed with the error: No such device
+```
+だけど気にせずにログイン！
+```python
+$vagrant ssh
+```
+そうするとなんとなくログインできたみたいな感じになっていると思う！
+```python
+Last login: Tue Dec 29 10:24:10 2015 from 10.0.2.2
+[vagrant@localhost ~]$ 
+```
+そしたらさっきの変な赤いメッセージが消えるようにこっちで作業が必要だ！
+```python
+$sudo /etc/init.d/vboxadd setup
+Removing existing VirtualBox non-DKMS kernel modules       [  OK  ]
+Building the VirtualBox Guest Additions kernel modules
+Building the main Guest Additions module                   [  OK  ]
+Building the shared folder support module                  [  OK  ]
+Building the OpenGL support module                         [  OK  ]
+Doing non-kernel setup of the Guest Additions              [  OK  ]
+Starting the VirtualBox Guest Additions                    [  OK  ]
+$exit
+```
+これできっとエラーメッセージが消えるはず！
+そのあとに、SSHで接続する用のIPアドレスを設定しよう！これを設定すると、まぁ何かといいので！（詳しくは vagrant ssh接続　でけんさく）
+```python
+$vagrant ssh-config --host 192.168.33.10
+$vagrant halt
+$vagrant up
+```
+すんなり通ったらクリア！
+おめでとうございますたよ！これで仮装環境できたたよ！
+
+```python
+$ssh 192.168.33.10
+$Are you sure you want to continue connecting (yes/no)?yes (yesと書いてエンター）
+$root@192.168.33.10's password:vagrant（vagrantと書いてエンター！パスワードはvagrantです！）
+[root@localhost ~]# 
+```
+ログイン完了！
+
+ここまででわからないところがあったら気軽に質問してください！
+ここに書いてもいいし、Twitter FineExcroadまで！！

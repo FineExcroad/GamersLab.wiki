@@ -8,11 +8,12 @@ windowsの人もmacの人も同じように開発ができるようになるか�
 もし使い方が少し難しい場合は慣れてみるのもいいかもしれません！（検索して実際に使い方を見ていじってみよう！）
 <br><br>
 ### 1.自分のパソコンにディレクトリ（フォルダ）を作ってみよう!!
-> 好きな場所にわかりやすい名前でディレクトリを作ってみる！ <br>
-> コマンドラインでやる方は　　<br>
-> $cd 好きなディレクトリ名　<br>
-> $mkdir centOs7<br>
-
+好きな場所にわかりやすい名前でディレクトリを作ってみる！ <br>
+コマンドラインでやる方は　　<br>
+```python
+$cd 好きなディレクトリ名　<br>
+$mkdir centOs7<br>
+```
 ### 2.仮装環境の基礎となるvagrant boxを自分のパソコンに追加しよう
 まずはvagrantをパソコンにインストール!!!windowsの人はWindows版をMacの人はMac版を！！（どういうものかはあまり気にしなくていいたよ！）<Br>
 https://www.vagrantup.com/downloads.html<Br>
@@ -20,13 +21,17 @@ virtualboxをパソコンにインストール（どういうものかは、後�
 https://www.virtualbox.org/wiki/Downloads<Br>
 <Br>
 ベースとなるOSの設定を外部から落としてくる(今回はcentos7)<Br>
-> $cd centOs7(さっき作ったディレクトリ）<Br>
-> $vagrant box add centos7 https://f0fff3908f081cb6461b407be80daf97f07ac418.googledrive.com/host/0BwtuV7VyVTSkUG1PM3pCeDJ4dVE/centos7.box
-上の二行一緒にコピーしてOK!<Br>
+```python
+$cd centOs7(さっき作ったディレクトリ）<Br>
+$vagrant box add centos7 https://f0fff3908f081cb6461b407be80daf97f07ac418.googledrive.com/host/0BwtuV7VyVTSkUG1PM3pCeDJ4dVE/centos7.box
+```
 
 ### 確認方法
->$vagrant box list <Br>
->centos7 (virtualbox, 0) ←こんな感じで出たらたぶんOK<Br>
+```python
+$vagrant box list <Br>
+```
+centos7 (virtualbox, 0) ←こんな感じで出たらたぶんOK<Br>
+
 <Br>
 ### 3.今回使う設定ファイルを選択する
 vagrant box listで表示された boxのリストがパソコン内にあるいろんなOSの使える設定ファイルになる<Br>
@@ -41,14 +46,30 @@ vagrant box listで表示された boxのリストがパソコン内にあるい
 ### 5.Vagrantファイルを編集してみよう!
 まずVagrantファイルを開いてみよう！
 直接ファイルを開いてもいいんだけど、せっかくだからコマンドラインで開いてみよう！
-> $vi Vagrantfile
+```python
+$vi Vagrantfile
+```
 そうするとズラッと長い文章が出てきたたよ！(-w-;
 ここで汗を書く人もいるかもだけれど、、、まずはこれ！
-先頭に#（シャープマーク）が付いている行は削除してOK!!!
-そう！ほとんど削除して構うわないのです！
-検索「コマンド　vi」　で調べてみるとコマンドライン上でのファイル操作がわかるんだけど、linux(mac)では削除する行にカーソルを移動させて
-> $dd
-と入力するとその行が削除される！
-この辺りのファイルの修正については調べてみて欲しいたよ！
+全て消していいたよ！
+そのあと下記をコピペして欲しいたよ！
 
+```python
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
 
+# Vagrantfile API/syntax version. Don't touch unless you know what you're doing!
+
+VAGRANTFILE_API_VERSION = "2"
+
+Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+
+ config.vm.define :test_centos7 do |node|
+   node.vm.box = "centos7"
+   node.vm.network :public_network, :auto_config => false
+   #node.vm.provision :shell, :path => "bootstrap01.sh"
+ end
+
+end
+     
+```

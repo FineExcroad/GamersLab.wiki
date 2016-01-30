@@ -27,7 +27,7 @@ https://www.virtualbox.org/wiki/Downloads<Br>
 ベースとなるOSの設定は今回独自で作った特別なboxになります！（centos7 mariadb ruby2.2 php7 apache とそれらの設定済み)<Br>
 ```python
 $cd centOs7(さっき作ったディレクトリ）<Br>
-$vagrant box add centos7 https://dl.dropboxusercontent.com/content_link/V6a4VULY517m0vOC9vBgq3SBppbdF26u6v9ODfEqFLq8qgJb1cr1umpnWbfrhnxF/file
+$vagrant box add centos7 https://dl.dropboxusercontent.com/s/dp6e8w3ydf9muc4/GamersLabBase.box
 ```
 
 ### 確認方法
